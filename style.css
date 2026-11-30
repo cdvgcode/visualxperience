@@ -1,0 +1,128 @@
+:root{
+  --teal:#0EAAAA; --navy:#1D2431; --yellow:#FFDE67;
+  --bg:#ffffff; --soft:#F2FAFA; --line:#D9E4E6; --muted:#566070;
+  --title:"Franklin Gothic Medium Cond","Franklin Gothic Medium","Oswald","Arial Narrow",sans-serif;
+  --text:"Poppins",system-ui,sans-serif;
+  --max:1040px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{min-height:100vh;display:flex;flex-direction:column;font-family:var(--text);color:var(--navy);background:var(--bg);line-height:1.7;font-size:1rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
+h1,h2,h3{font-family:var(--title);font-weight:500;text-transform:uppercase;line-height:1.05;letter-spacing:.01em}
+h1{font-size:clamp(2.8rem,8vw,6rem)}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:1rem}
+h3{font-size:1.4rem;margin-bottom:.4rem}
+p{max-width:62ch;color:var(--muted)}
+main{flex:1}
+section{padding:4rem 0;border-top:1px solid var(--line)}
+
+/* Cabecera */
+.site-header{position:sticky;top:0;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);z-index:10;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;font-family:var(--title);font-size:1.3rem;text-transform:uppercase;color:var(--teal)}
+.brand svg{width:38px;height:auto}
+.nav ul{display:flex;gap:2rem;list-style:none}
+.nav a{text-decoration:none;font-size:.95rem;padding:.3rem 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a.activo{border-color:var(--teal)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:6px;padding:.4rem .7rem;font:inherit;color:var(--navy);cursor:pointer}
+
+/* Inicio */
+.hero{padding:6rem 0 5rem;position:relative;overflow:hidden;border:0}
+.hero h1{max-width:11ch}
+.hero p{margin-top:1.5rem;font-size:1.15rem}
+.hero .marca-agua{position:absolute;right:-60px;top:40px;width:420px;color:var(--teal);opacity:.12;pointer-events:none}
+.boton{display:inline-block;margin-top:2rem;padding:.8rem 1.6rem;background:var(--teal);color:#fff;text-decoration:none;font-weight:500;border-radius:4px;transition:background .2s}
+.boton:hover{background:var(--navy)}
+.entradas{list-style:none}
+.entradas li{border-top:1px solid var(--line)}
+.entradas li:last-child{border-bottom:1px solid var(--line)}
+.entradas a{display:grid;grid-template-columns:7rem 1fr;gap:1.5rem;padding:1.5rem 0;text-decoration:none}
+.entradas a:hover h3{color:var(--teal)}
+.entradas time{color:var(--teal);font-weight:500}
+.entradas p{font-size:.95rem}
+
+/* Páginas internas */
+.page-head{padding:4rem 0 3rem}
+.page-head p{margin-top:1rem;font-size:1.1rem}
+.dos-col{display:grid;grid-template-columns:1fr 2fr;gap:2rem}
+.valores{list-style:none}
+.valores li{padding:.7rem 0;border-bottom:1px solid var(--line);font-weight:500}
+.valores li::before{content:"";display:inline-block;width:8px;height:8px;background:var(--yellow);margin-right:.8rem}
+
+/* Proyectos */
+.filtros{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:2rem}
+.filtros button{font:inherit;font-size:.9rem;padding:.4rem 1rem;border:1px solid var(--line);background:#fff;border-radius:999px;cursor:pointer;color:var(--navy)}
+.filtros button[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}
+.proyectos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:2rem}
+.proyecto .visual{position:relative;aspect-ratio:16/10;background:var(--soft);display:grid;place-items:center;color:var(--teal);margin-bottom:1rem;overflow:hidden}
+.proyecto .visual video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:var(--navy)}
+.proyecto .visual video.sin-video{display:none}
+.proyecto .visual iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.yt-thumb{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;cursor:pointer;background:var(--navy) center/cover no-repeat}
+.yt-thumb::after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;transform:translate(-50%,-50%);border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/60% no-repeat;transition:transform .2s}
+.yt-thumb:hover::after{transform:translate(-50%,-50%) scale(1.1)}
+.proyecto .visual svg{width:64px;opacity:.5}
+.proyecto small{color:var(--muted)}
+.proyecto[hidden]{display:none}
+.nota{margin-top:2.5rem;padding:1rem 1.2rem;background:var(--soft);border-left:4px solid var(--yellow);font-size:.9rem;max-width:62ch}
+
+/* Marcas */
+.versiones{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:1.5rem}
+.logo{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.2rem;padding:2rem 1rem;border:1px solid var(--line);min-height:150px;text-align:center}
+.logo svg{width:70px}
+.logo b{font-family:var(--title);font-weight:500;text-transform:uppercase;font-size:1.1rem;line-height:1}
+.logo span{font-family:var(--title);text-transform:uppercase;font-size:1.8rem;line-height:1}
+.logo small{font-size:.75rem;opacity:.75;margin-top:.5rem}
+.l-pri{color:var(--teal)} .l-pri span{color:var(--yellow)}
+.l-oscuro{background:var(--navy);color:var(--teal);border-color:var(--navy)} .l-oscuro span{color:var(--yellow)}
+.l-teal{background:var(--teal);color:#fff} .l-teal span{color:var(--yellow)}
+.l-pos{color:#000}
+.l-neg{background:#000;color:#fff;border-color:#000}
+.paleta{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}
+.color{width:200px;min-height:140px;padding:1rem;border:0;border-radius:4px;text-align:left;font:inherit;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between}
+.color span{font-size:.8rem;opacity:.85}
+.color:hover{transform:translateY(-2px)}
+.c-teal{background:var(--teal);color:#fff}
+.c-yellow{background:var(--yellow);color:var(--navy)}
+.c-navy{background:var(--navy);color:#fff}
+.tipos{margin-top:1.5rem;display:grid;gap:1.5rem}
+.tipo{display:grid;grid-template-columns:1fr 2fr;gap:1.5rem;align-items:baseline;padding-bottom:1.5rem;border-bottom:1px solid var(--line)}
+.tipo .m{font-size:2rem;line-height:1.1}
+.t1 .m{font-family:var(--title);text-transform:uppercase}
+.t2 .m{font-family:"League Spartan",var(--text);font-weight:700}
+.t3 .m{font-family:var(--text)}
+.iconos{display:flex;gap:2rem;align-items:center;margin-top:1.5rem;color:var(--navy)}
+.iconos svg{width:46px;height:46px}
+.iconos .grande{width:110px;height:auto;color:var(--teal)}
+
+.copiado{position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%);background:var(--navy);color:#fff;padding:.6rem 1.2rem;border-radius:4px;font-size:.9rem}
+
+/* Equipo */
+.equipo{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:2.5rem 2rem;margin-top:2rem}
+.miembro .foto{aspect-ratio:4/5;background:var(--soft);display:grid;place-items:center;margin-bottom:1rem;overflow:hidden;border-bottom:4px solid var(--teal)}
+.miembro .foto img{width:100%;height:100%;object-fit:cover}
+.miembro .foto span{font-family:var(--title);font-size:3rem;color:var(--teal);opacity:.5}
+.miembro h3{font-size:1.25rem;line-height:1.15}
+.miembro .rol{color:var(--teal);font-weight:500;font-size:.95rem}
+
+/* Pie */
+.site-footer{background:var(--navy);color:#fff;padding:1.5rem 0;margin-top:2rem}
+.site-footer .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem}
+.site-footer p{color:#c9d2de;font-size:.9rem;margin:0;max-width:none;line-height:1}
+.site-footer .brand{line-height:1}
+.site-footer .brand{color:var(--teal)}
+
+@media (max-width:760px){
+  .menu-btn{display:block}
+  .nav{position:absolute;top:64px;left:0;right:0;background:#fff;border-bottom:1px solid var(--line);display:none}
+  .nav.abierto{display:block}
+  .nav ul{flex-direction:column;gap:0;padding:.5rem 1.5rem}
+  .nav a{display:block;padding:.8rem 0}
+  .dos-col,.tipo{grid-template-columns:1fr}
+  .entradas a{grid-template-columns:1fr;gap:.3rem}
+  .hero .marca-agua{width:260px;right:-50px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
